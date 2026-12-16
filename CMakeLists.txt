@@ -1,0 +1,16 @@
+cmake_minimum_required(VERSION 3.10.0)
+project(string_management_in_embedded_c VERSION 0.1.0 LANGUAGES C)
+
+add_library(embedded_string embedded_string.c)
+target_include_directories(embedded_string PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+
+add_executable(string_management_in_embedded_c main.c)
+target_link_libraries(string_management_in_embedded_c PRIVATE embedded_string)
+
+include(CTest)
+if(BUILD_TESTING)
+    add_executable(embedded_string_tests embedded_string_tests.c)
+    target_link_libraries(embedded_string_tests PRIVATE embedded_string)
+    add_test(NAME embedded_string_tests COMMAND embedded_string_tests)
+endif()
+
