@@ -2,6 +2,118 @@
 
 #include <string.h>
 
+static int buffer_is_valid(const emb_buffer *buffer)
+{
+    return buffer != NULL &&
+           buffer->length <= buffer->capacity &&
+           (buffer->data != NULL || buffer->capacity == 0U);
+}
+
+emb_buffer_status emb_buffer_init(
+    emb_buffer *buffer,
+    unsigned char *storage,
+    size_t storage_capacity,
+    size_t initial_length)
+{
+    if (buffer == NULL ||
+        initial_length > storage_capacity ||
+        (storage == NULL && storage_capacity != 0U))
+    {
+        return EMB_BUFFER_INVALID_ARGUMENT;
+    }
+
+    buffer->data = storage;
+    buffer->length = initial_length;
+    buffer->capacity = storage_capacity;
+    return EMB_BUFFER_OK;
+}
+
+emb_buffer_status emb_buffer_assign(
+    emb_buffer *buffer,
+    const unsigned char *source,
+    size_t source_length)
+{
+    emb_buffer_status status = EMB_BUFFER_INVALID_ARGUMENT;
+
+    if (!buffer_is_valid(buffer))
+    {
+        return EMB_BUFFER_INVALID_ARGUMENT;
+    }
+
+    status = emb_buffer_copy(
+        buffer->data, buffer->capacity, source, source_length);
+    if (status == EMB_BUFFER_OK)
+    {
+        buffer->length = source_length;
+    }
+
+    return status;
+}
+
+emb_buffer_status emb_buffer_append_bytes(
+    emb_buffer *buffer,
+    const unsigned char *source,
+    size_t source_length)
+{
+    size_t new_length = 0U;
+    emb_buffer_status status = EMB_BUFFER_INVALID_ARGUMENT;
+
+    if (!buffer_is_valid(buffer))
+    {
+        return EMB_BUFFER_INVALID_ARGUMENT;
+    }
+
+    status = emb_buffer_append(
+        buffer->data,
+        buffer->length,
+        buffer->capacity,
+        source,
+        source_length,
+        &new_length);
+    if (status == EMB_BUFFER_OK)
+    {
+        buffer->length = new_length;
+    }
+
+    return status;
+}
+
+emb_buffer_status emb_buffer_find_in(
+    const emb_buffer *buffer,
+    const unsigned char *needle,
+    size_t needle_length,
+    size_t *match_offset)
+{
+    if (!buffer_is_valid(buffer))
+    {
+        return EMB_BUFFER_INVALID_ARGUMENT;
+    }
+
+    return emb_buffer_find(
+        buffer->data,
+        buffer->length,
+        needle,
+        needle_length,
+        match_offset);
+}
+
+emb_buffer_status emb_buffer_find_byte_in(
+    const emb_buffer *buffer,
+    unsigned char byte,
+    size_t *match_offset)
+{
+    if (!buffer_is_valid(buffer))
+    {
+        return EMB_BUFFER_INVALID_ARGUMENT;
+    }
+
+    return emb_buffer_find_byte(
+        buffer->data,
+        buffer->length,
+        byte,
+        match_offset);
+}
+
 emb_buffer_status emb_buffer_copy(
     unsigned char *destination,
     size_t destination_capacity,

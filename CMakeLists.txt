@@ -8,7 +8,7 @@ add_library(embedded_buffer embedded_buffer.c)
 target_include_directories(embedded_buffer PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 
 add_executable(string_management_in_embedded_c main.c)
-target_link_libraries(string_management_in_embedded_c PRIVATE embedded_string)
+target_link_libraries(string_management_in_embedded_c PRIVATE embedded_string embedded_buffer)
 
 include(CTest)
 if(BUILD_TESTING)

@@ -1,3 +1,4 @@
+#include "embedded_buffer.h"
 #include "embedded_string.h"
 
 #include <stdio.h>
@@ -16,6 +17,23 @@ static const char *status_name(emb_string_status status)
     case EMB_STRING_NOT_TERMINATED:
         return "NOT_TERMINATED";
     case EMB_STRING_INSUFFICIENT_CAPACITY:
+        return "INSUFFICIENT_CAPACITY";
+    default:
+        return "UNKNOWN";
+    }
+}
+
+static const char *buffer_status_name(emb_buffer_status status)
+{
+    switch (status)
+    {
+    case EMB_BUFFER_INVALID_ARGUMENT:
+        return "INVALID_ARGUMENT";
+    case EMB_BUFFER_NOT_FOUND:
+        return "NOT_FOUND";
+    case EMB_BUFFER_OK:
+        return "OK";
+    case EMB_BUFFER_INSUFFICIENT_CAPACITY:
         return "INSUFFICIENT_CAPACITY";
     default:
         return "UNKNOWN";
@@ -115,6 +133,60 @@ int main(void)
     {
         return 1;
     }
+
+    printf("\nBinary buffer API example:\n");
+
+    const unsigned char packet[] = {0x48U, 0x00U, 0x49U};
+    const unsigned char suffix_bytes[] = {0x00U, 0x21U};
+    unsigned char packet_storage[8] = {0U};
+    emb_buffer packet_buffer;
+    emb_buffer_status buffer_status = emb_buffer_init(
+        &packet_buffer, packet_storage, sizeof packet_storage, 0U);
+    if (buffer_status != EMB_BUFFER_OK)
+    {
+        fprintf(stderr, "emb_buffer_init: %s\n",
+                buffer_status_name(buffer_status));
+        return 1;
+    }
+
+    buffer_status = emb_buffer_assign(
+        &packet_buffer, packet, sizeof packet);
+    if (buffer_status != EMB_BUFFER_OK)
+    {
+        fprintf(stderr, "emb_buffer_assign: %s\n",
+                buffer_status_name(buffer_status));
+        return 1;
+    }
+
+    buffer_status = emb_buffer_append_bytes(
+        &packet_buffer, suffix_bytes, sizeof suffix_bytes);
+    if (buffer_status != EMB_BUFFER_OK)
+    {
+        fprintf(stderr, "emb_buffer_append_bytes: %s\n",
+                buffer_status_name(buffer_status));
+        return 1;
+    }
+
+    buffer_status = emb_buffer_find_byte_in(
+        &packet_buffer, 0x00U, &offset);
+    if (buffer_status != EMB_BUFFER_OK)
+    {
+        fprintf(stderr, "emb_buffer_find_byte_in: %s\n",
+                buffer_status_name(buffer_status));
+        return 1;
+    }
+
+    printf("length=%zu, first NUL byte offset=%zu, bytes=",
+           packet_buffer.length, offset);
+    for (size_t byte_index = 0U;
+         byte_index < packet_buffer.length;
+         ++byte_index)
+    {
+        printf("%s%02X",
+               byte_index == 0U ? "" : " ",
+               (unsigned int)packet_buffer.data[byte_index]);
+    }
+    printf("\n");
 
     printf("\nStandard C function examples:\n");
 
