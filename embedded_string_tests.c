@@ -27,6 +27,21 @@ int main(void)
     assert(offset == 0U);
 
     assert(emb_string_find(NULL, 0U, empty, 0U, &offset) == EMB_STRING_INVALID_ARGUMENT);
+    assert(emb_string_find_char(bytes, sizeof bytes, 'd', &offset) == EMB_STRING_OK);
+    assert(offset == 3U);
+    offset = 99U;
+    assert(emb_string_find_char(bytes, sizeof bytes, 'z', &offset) == EMB_STRING_NOT_FOUND);
+    assert(offset == 99U);
+    assert(emb_string_find_char(NULL, 0U, 'z', &offset) == EMB_STRING_INVALID_ARGUMENT);
+
+    assert(emb_string_starts_with(word, sizeof word - 1U, "embed", 5U) == EMB_STRING_OK);
+    assert(emb_string_starts_with(word, sizeof word - 1U, "inside", 6U) == EMB_STRING_NOT_FOUND);
+    assert(emb_string_starts_with(word, sizeof word - 1U, empty, 0U) == EMB_STRING_OK);
+    assert(emb_string_starts_with(NULL, 0U, empty, 0U) == EMB_STRING_INVALID_ARGUMENT);
+    assert(emb_string_ends_with(word, sizeof word - 1U, "ded", 3U) == EMB_STRING_OK);
+    assert(emb_string_ends_with(word, sizeof word - 1U, "embed", 5U) == EMB_STRING_NOT_FOUND);
+    assert(emb_string_ends_with(word, sizeof word - 1U, empty, 0U) == EMB_STRING_OK);
+    assert(emb_string_ends_with(NULL, 0U, empty, 0U) == EMB_STRING_INVALID_ARGUMENT);
 
     assert(emb_string_length(word, sizeof word, &length) == EMB_STRING_OK);
     assert(length == sizeof word - 1U);
@@ -55,6 +70,20 @@ int main(void)
     assert(emb_string_append(
                short_destination, sizeof short_destination, "!", sizeof "!") == EMB_STRING_INSUFFICIENT_CAPACITY);
     assert(short_destination[sizeof short_destination - 1U] == '\0');
+
+    char copy_destination[4] = "old";
+    assert(emb_string_copy(copy_destination, sizeof copy_destination, unterminated, sizeof unterminated) == EMB_STRING_NOT_TERMINATED);
+    assert(copy_destination[0] == 'o');
+
+    char overlap[] = "abcdef";
+    assert(emb_string_copy(
+               overlap, sizeof overlap,
+               overlap + 2U, 5U) == EMB_STRING_OK);
+    assert(overlap[0] == 'c');
+    assert(overlap[1] == 'd');
+    assert(overlap[2] == 'e');
+    assert(overlap[3] == 'f');
+    assert(overlap[4] == '\0');
 
     return 0;
 }

@@ -109,4 +109,30 @@ emb_string_status emb_string_find(
     size_t needle_length,
     size_t *match_offset);
 
+/*
+ * Search a bounded byte range for one byte.
+ * On success, writes the first matching byte offset.
+ */
+emb_string_status emb_string_find_char(
+    const char *text,
+    size_t text_length,
+    char needle,
+    size_t *match_offset);
+
+/*
+ * Check a bounded prefix or suffix without requiring NUL terminators.
+ * An empty prefix/suffix matches successfully.
+ */
+emb_string_status emb_string_starts_with(
+    const char *text,
+    size_t text_length,
+    const char *prefix,
+    size_t prefix_length);
+
+emb_string_status emb_string_ends_with(
+    const char *text,
+    size_t text_length,
+    const char *suffix,
+    size_t suffix_length);
+
 #endif

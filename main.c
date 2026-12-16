@@ -85,6 +85,37 @@ int main(void)
         return 1;
     }
 
+    status = emb_string_find_char(
+        message, sizeof message - 1U,
+        's',
+        &offset);
+    printf("emb_string_find_char: %s, offset=%zu\n",
+           status_name(status), offset);
+    if (status != EMB_STRING_OK)
+    {
+        return 1;
+    }
+
+    status = emb_string_starts_with(
+        text, sizeof text - 1U,
+        "embed", 5U);
+    printf("emb_string_starts_with: %s\n",
+           status_name(status));
+    if (status != EMB_STRING_OK)
+    {
+        return 1;
+    }
+
+    status = emb_string_ends_with(
+        text, sizeof text - 1U,
+        "ded", 3U);
+    printf("emb_string_ends_with: %s\n",
+           status_name(status));
+    if (status != EMB_STRING_OK)
+    {
+        return 1;
+    }
+
     printf("\nStandard C function examples:\n");
 
     char formatted[32] = {0};

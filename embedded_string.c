@@ -191,3 +191,88 @@ emb_string_status emb_string_find(
 
     return EMB_STRING_NOT_FOUND;
 }
+
+emb_string_status emb_string_find_char(
+    const char *text,
+    size_t text_length,
+    char needle,
+    size_t *match_offset)
+{
+    size_t offset = 0U;
+
+    if (text == NULL || match_offset == NULL)
+    {
+        return EMB_STRING_INVALID_ARGUMENT;
+    }
+
+    for (offset = 0U; offset < text_length; ++offset)
+    {
+        if (text[offset] == needle)
+        {
+            *match_offset = offset;
+            return EMB_STRING_OK;
+        }
+    }
+
+    return EMB_STRING_NOT_FOUND;
+}
+
+emb_string_status emb_string_starts_with(
+    const char *text,
+    size_t text_length,
+    const char *prefix,
+    size_t prefix_length)
+{
+    if (text == NULL || prefix == NULL)
+    {
+        return EMB_STRING_INVALID_ARGUMENT;
+    }
+
+    if (prefix_length > text_length)
+    {
+        return EMB_STRING_NOT_FOUND;
+    }
+
+    if (prefix_length == 0U)
+    {
+        return EMB_STRING_OK;
+    }
+
+    if (memcmp(text, prefix, prefix_length) == 0)
+    {
+        return EMB_STRING_OK;
+    }
+
+    return EMB_STRING_NOT_FOUND;
+}
+
+emb_string_status emb_string_ends_with(
+    const char *text,
+    size_t text_length,
+    const char *suffix,
+    size_t suffix_length)
+{
+    if (text == NULL || suffix == NULL)
+    {
+        return EMB_STRING_INVALID_ARGUMENT;
+    }
+
+    if (suffix_length > text_length)
+    {
+        return EMB_STRING_NOT_FOUND;
+    }
+
+    if (suffix_length == 0U)
+    {
+        return EMB_STRING_OK;
+    }
+
+    if (memcmp(text + text_length - suffix_length,
+               suffix,
+               suffix_length) == 0)
+    {
+        return EMB_STRING_OK;
+    }
+
+    return EMB_STRING_NOT_FOUND;
+}
