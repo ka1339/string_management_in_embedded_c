@@ -14,7 +14,7 @@ int main(void)
     char short_destination[5] = "keep";
     size_t offset = 99U;
     size_t length = 99U;
-    int comparison = 99;
+    int8_t comparison = 99;
 
     assert(emb_string_find(bytes, sizeof bytes, needle, sizeof needle, &offset) == EMB_STRING_OK);
     assert(offset == 2U);

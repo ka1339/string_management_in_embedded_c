@@ -4,18 +4,18 @@
 
 int main(void)
 {
-       const unsigned char binary[] = {0x41U, 0x00U, 0x42U, 0x00U};
-       const unsigned char needle[] = {0x00U, 0x42U};
-       const unsigned char empty[] = {0U};
-       unsigned char destination[8] = {0U};
-       unsigned char small_destination[] = {0x58U, 0x59U};
-       unsigned char overlap[] = {0x41U, 0x00U, 0x42U, 0x43U, 0x00U};
-       unsigned char object_storage[6] = {0U};
+       const uint8_t binary[] = {0x41U, 0x00U, 0x42U, 0x00U};
+       const uint8_t needle[] = {0x00U, 0x42U};
+       const uint8_t empty[] = {0U};
+       uint8_t destination[8] = {0U};
+       uint8_t small_destination[] = {0x58U, 0x59U};
+       uint8_t overlap[] = {0x41U, 0x00U, 0x42U, 0x43U, 0x00U};
+       uint8_t object_storage[6] = {0U};
        emb_buffer object;
        emb_buffer invalid_object = {NULL, 7U, 6U};
        size_t offset = 99U;
        size_t new_length = 99U;
-       int comparison = 99;
+       int8_t comparison = 99;
 
        assert(emb_buffer_init(
                   &object, object_storage, sizeof object_storage, 0U) ==

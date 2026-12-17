@@ -50,7 +50,7 @@ int main(void)
     const char term[] = "string";
     emb_string_status status = EMB_STRING_INVALID_ARGUMENT;
     size_t length = 0U;
-    int comparison = 0;
+    int8_t comparison = 0;
     size_t offset = 0U;
 
     status = emb_string_length(text, sizeof text, &length);
@@ -136,9 +136,9 @@ int main(void)
 
     printf("\nBinary buffer API example:\n");
 
-    const unsigned char packet[] = {0x48U, 0x00U, 0x49U};
-    const unsigned char suffix_bytes[] = {0x00U, 0x21U};
-    unsigned char packet_storage[8] = {0U};
+    const uint8_t packet[] = {0x48U, 0x00U, 0x49U};
+    const uint8_t suffix_bytes[] = {0x00U, 0x21U};
+    uint8_t packet_storage[8] = {0U};
     emb_buffer packet_buffer;
     emb_buffer_status buffer_status = emb_buffer_init(
         &packet_buffer, packet_storage, sizeof packet_storage, 0U);

@@ -39,7 +39,7 @@ emb_string_status emb_string_compare(
     size_t left_readable_size,
     const char *right,
     size_t right_readable_size,
-    int *comparison)
+    int8_t *comparison)
 {
     size_t left_length = 0U;
     size_t right_length = 0U;
@@ -65,8 +65,8 @@ emb_string_status emb_string_compare(
 
     for (offset = 0U; offset < left_length && offset < right_length; ++offset)
     {
-        unsigned char left_byte = (unsigned char)left[offset];
-        unsigned char right_byte = (unsigned char)right[offset];
+        uint8_t left_byte = (uint8_t)left[offset];
+        uint8_t right_byte = (uint8_t)right[offset];
 
         if (left_byte != right_byte)
         {

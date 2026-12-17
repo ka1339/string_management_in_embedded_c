@@ -2,6 +2,7 @@
 #define EMBEDDED_STRING_H
 
 #include <stddef.h>
+#include <stdint.h>
 
 /*
  * Embedded C string-handling guidance
@@ -74,7 +75,7 @@ emb_string_status emb_string_compare(
     size_t left_readable_size,
     const char *right,
     size_t right_readable_size,
-    int *comparison);
+    int8_t *comparison);
 
 /*
  * Bounded strcpy/strcat alternatives. Source and, for append, destination
